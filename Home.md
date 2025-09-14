@@ -11,7 +11,7 @@
 - Project Lead: << replace this with first name of person(s) that assume this role >>
 - Project Manager: << replace this with first name of person(s) that assume this role >>
 - Architect / Tech lead: << replace this with first name of person(s) that assume this role >>
-- Developers: << replace this with first name of person(s) that assume this role >>
+- Developers: Laura Obermeier, Joseph Bender
 - DevOps / Automation: << replace this with first name of person(s) that assume this role >>
 - Test Engineer: << replace this with first name of person(s) that assume this role >>
 - UX Designer: << replace this with first name of person(s) that assume this role >>
