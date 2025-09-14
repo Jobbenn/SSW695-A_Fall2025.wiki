@@ -1,6 +1,5 @@
 <img width="125" height="125" alt="H" align="center" src="https://github.com/user-attachments/assets/6b415357-c5c5-4ff4-9bb6-12c59ff19743" />
-
-# Projet Overview
++
 << replace this with a high-level overview of this project >> 
 
 ### Project vision
