@@ -1,5 +1,5 @@
 <img width="125" height="125" alt="H" align="center" src="https://github.com/user-attachments/assets/6b415357-c5c5-4ff4-9bb6-12c59ff19743" />
-+
+
 
 HealthBud is a cross-platform mobile app that simplifies nutrition tracking and wellness. The MVP delivers a health dashboard, meal logging, and user profiles, with insights and recommendations to help users make informed food choices and build healthier habits.
 
