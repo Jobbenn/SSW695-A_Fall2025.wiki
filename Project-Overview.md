@@ -19,10 +19,10 @@ We will deliver an MVP cross-platform mobile app that includes:
 - Project Manager: Imran Ali
 - Architect / Tech lead: Joseph Bender
 - Developers: Laura Obermeier, Joseph Bender
-- DevOps / Automation: << replace this with first name of person(s) that assume this role >>
-- Test Engineer: << replace this with first name of person(s) that assume this role >>
-- UX Designer: << replace this with first name of person(s) that assume this role >>
-- Requirements Engineer: << replace this with first name of person(s) that assume this role >>
+- DevOps / Automation: TBD
+- Test Engineer: TBD
+- UX Designer: TBD
+- Requirements Engineer: TBD
 
 
 ## Project Risks
