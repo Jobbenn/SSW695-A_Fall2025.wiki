@@ -1,6 +1,6 @@
 ### Replace this line with the project name 
 * [Project Overview](../wiki)
-* [Project Board] add link here to project board
+* [Project Board](https://github.com/users/Jobbenn/projects/1/views/1?system_template=kanban)
 ### Requirements
 * [Epics/Feature/Stories](../wiki/epics-features-stories)
 * [UX Prototypes](../wiki/prototypes)
