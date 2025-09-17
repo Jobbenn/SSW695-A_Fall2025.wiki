@@ -20,9 +20,9 @@ We will deliver an MVP cross-platform mobile app that includes:
 - Architect / Tech lead: Joseph Bender
 - Developers: Laura Obermeier, Joseph Bender
 - DevOps / Automation: TBD
-- Test Engineer: TBD
+- Test Engineer: Eva Kemp
 - UX Designer: TBD
-- Requirements Engineer: TBD
+- Requirements Engineer: Eva Kemp
 
 
 ## Project Risks
