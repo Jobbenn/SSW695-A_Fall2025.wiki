@@ -1,4 +1,4 @@
-### Replace this line with the project name 
+### Health Bud
 * [Project Overview](../wiki)
 * [Project Board](https://github.com/users/Jobbenn/projects/1/views/1?system_template=kanban)
 ### Requirements
