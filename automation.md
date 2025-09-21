@@ -1,4 +1,4 @@
-# Automation
+# Architecture — Automation
 
 ## Overview
 Automation is central to ensuring **reliability, repeatability, and developer velocity** for HealthBud’s mobile app and backend. The team will leverage **platform services (GitHub Actions, Expo EAS, Supabase deploy hooks)** and a minimal set of custom scripts to cover the full lifecycle: code quality, builds, testing, deployment, and monitoring.
