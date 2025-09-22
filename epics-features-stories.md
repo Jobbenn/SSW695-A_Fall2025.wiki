@@ -74,39 +74,39 @@ Acceptance Criteria: Dashboard displays target vs. actual intake for user-define
 ## 1. Security 
 The HealthBud application SHALL:
 
--Utilize encryption on all traffic to and from the backend database
+- Utilize encryption on all traffic to and from the backend database
 
--Enforce session protections by having a rate limit of 10 attempts after which the account it locked out 
+- Enforce session protections by having a rate limit of 10 attempts after which the account it locked out 
 
--Only the login and register forms shall be available before the user is authorized to login
+- Only the login and register forms shall be available before the user is authorized to login
 
 ## 2. Performance & Responsiveness 
 The HealthBud application SHALL:
 
--App launch time of ≤ 3 seconds on mid-tier iOS devices
+- App launch time of ≤ 3 seconds on mid-tier iOS devices
 
--Render major screens (Login, Food Entry, Dashboard) in ≤ 2 seconds
+- Render major screens (Login, Food Entry, Dashboard) in ≤ 2 seconds
 
--Retrieve locally cached meal entries in ≤ 500 ms even without internet connectivity
+- Retrieve locally cached meal entries in ≤ 500 ms even without internet connectivity
 
--For foods with UPC codes, the system SHALL return results within ≤ 2 seconds (including network request)
+- For foods with UPC codes, the system SHALL return results within ≤ 2 seconds (including network request)
 
 ## 3. Availability & Reliability 
 The HealthBud application SHALL:
 
--Keep the backend running at least 99.5% of the time
+- Keep the backend running at least 99.5% of the time
 
--have an error rate below 0.5% per day
+- have an error rate below 0.5% per day
 
--Store user data with 99.99% durability, so it is not lost
+- Store user data with 99.99% durability, so it is not lost
 
 ## 4. Database
 The HealthBud application SHALL:
 
--Respond to queries (such as meal lookups) in ≤ 2 seconds under normal use
+- Respond to queries (such as meal lookups) in ≤ 2 seconds under normal use
 
--Be able to store at least 10,000 food entries and 1,000 user profiles without slowing down
+- Be able to store at least 10,000 food entries and 1,000 user profiles without slowing down
 
--Support 99.9% data availability, so users can always access their information
+- Support 99.9% data availability, so users can always access their information
 
--Have information in the database that is encrypted at rest and in transit
+- Have information in the database that is encrypted at rest and in transit
