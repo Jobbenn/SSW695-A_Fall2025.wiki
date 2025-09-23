@@ -2,8 +2,8 @@
 * [Project Overview](../wiki)
 * [Project Board](https://github.com/users/Jobbenn/projects/1/views/1?system_template=kanban)
 ### Requirements
-* [Epics/Feature/Stories](../wiki/epics-features-stories)
-* [UX Prototypes](../wiki/prototypes)
+* [Major Features](../wiki/epics-features-stories)
+* [Prototypes](../wiki/prototypes)
 
 ### Architecture
 * [Solution Overview](../wiki/arch-sol-overview)
