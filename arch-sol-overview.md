@@ -1,59 +1,51 @@
+
 # Architecture — Solutions Overview
 
 ## Summary
-HealthBud is a **cross‑platform mobile application** built with **React Native (Expo)** that helps users log meals, view nutrition breakdowns, and track progress through a daily **Health Score** and goal tracking. The backend is **Supabase (Postgres + Auth + Storage + Realtime + Edge Functions)**. This approach maximizes **speed to MVP**, keeps our **data model SQL‑friendly** for nutrition/time‑series analytics, and enforces **Row‑Level Security (RLS)** for per‑user data isolation.
+HealthBud is a **cross‑platform mobile application** built with **React Native (Expo)** that helps users log meals, view nutrition breakdowns, and track progress through a daily **Health Score** and goal tracking. The backend is **Supabase (Postgres + Auth)** with **Row‑Level Security (RLS)** for per‑user data isolation. This approach maximizes **speed to MVP**, keeps our **data model SQL‑friendly** for nutrition/time‑series analytics, and keeps the operational footprint small for a class project.
 
 ## Application Type
 - **Mobile**: iOS and Android (single codebase with Expo).
-- **Online/Offline**: Works online with realtime sync; provides **offline read/write** for recent meal entries with later sync.
-- **Event‑driven**: Background jobs (Edge Functions/cron) compute daily summaries and the Health Score.
+- **Online**: Operates against Supabase over HTTPS.
 
 ## Users & Roles
 - **End users** (primary): health‑conscious individuals, users with dietary restrictions, and fitness enthusiasts.
-- **(Future) Coaches/Researchers/Admins**: read‑only dashboards or aggregated analytics (out of MVP scope).
 
 ## Hosting & Deployment
-- **Frontend delivery**: Expo EAS builds for iOS/Android; OTA updates via Expo Updates.
-- **Backend**: Supabase managed cloud (Postgres DB, Auth, Storage, Edge Functions, Realtime).
-- **Media**: Meal photos stored in Supabase Storage buckets (private, signed URLs).
-- **CI/CD**: GitHub Actions trigger type‑checks, tests, lint; EAS for build and submit.
+- **Frontend delivery**: Development via `expo start` in **Expo Go**; **EAS Build** for demos for some epics/sprints.
+- **Backend**: Supabase managed cloud (Postgres DB and Auth).
+- **CI**: **GitHub Actions** run type‑checks, lint, and unit/component tests on PRs and `main`.
 
 ## High‑Level Architecture
 - **React Native app (Expo)** → calls **Supabase** (JS SDK) over HTTPS.
 - **Auth**: Supabase Auth (email/password + email verification); tokens stored with `expo-secure-store`.
-- **API/Business logic**: primarily Postgres SQL + RPC and **Supabase Edge Functions** (Node/deno) for:
-  - Health Score computation (daily).
-  - Aggregations for trends & insights.
-  - UPC lookup proxy (keeps API keys off device).
+- **API/Business logic**: Primarily SQL (tables/views) and optional lightweight **Postgres RPC** for derived results (e.g., daily totals).  
+  - **Edge Function (if needed for 3rd parties)**: UPC lookup proxy **only if** we adopt a third‑party API that requires a secret key.
 - **Database**: Postgres schemas/tables for `users`, `profiles`, `foods`, `nutrient_facts`, `meals`, `meal_items`, `diary_entries`, `goals`, `daily_summaries`, `health_scores`.
-- **Realtime**: channels used to keep the diary and dashboard in sync across devices.
-- **Offline cache**: `expo-sqlite` for fast local reads/writes of recent entries; background sync on reconnection.
-- **Observability**: Sentry (crash & performance) and product analytics (PostHog/Amplitude).
 
 ## How this satisfies our requirements
-- **Authentication & onboarding**: email/password with email confirmation before first login (Supabase Auth + triggers).  
-- **Food logging & nutrition entry**: tables and RPC to support add/remove items, nutrient summary, and **UPC lookup** via server‑side function.  
-- **Dashboard & progress**: precomputed `daily_summaries` and `health_scores` tables drive fast charts and history.  
-- **Security**: end‑to‑end TLS, **RLS** to restrict rows to `user_id`, private buckets with signed URLs, rate‑limit + lockout at the Edge Function layer.  
-- **Performance**: local cache ensures sub‑second reads for recent entries; indexes + precomputed summaries keep queries under target thresholds.  
-- **Availability & durability**: managed Postgres with automated backups; app degrades gracefully offline and resyncs later.
+- **Authentication & onboarding**: email/password with email confirmation before first login (Supabase Auth).  
+- **Food logging & nutrition entry**: tables support add/remove items and nutrient summaries; **UPC lookup** via client call or via the **Edge Function** if needed.  
+- **Dashboard & progress**: daily summaries/Health Score available via on‑demand SQL aggregates or small RPC functions (no background jobs required for MVP).  
+- **Security**: end‑to‑end TLS and **RLS** to restrict rows to `user_id`.  
+- **Performance**: pragmatic indexing on user/time columns; compute derived totals on demand to keep the system simple.  
+- **Availability & durability**: managed Postgres with automated backups.
 
 ## Why Supabase over alternatives
 - **SQL‑first modeling** for nutrients, meals, and time‑series analytics (cleaner than document stores for our use case).
-- **Velocity**: Auth, Storage, Realtime, and Edge Functions reduce boilerplate → faster MVP delivery.
+- **Velocity**: Auth and Postgres reduce boilerplate → faster MVP delivery.
 - **Security**: RLS gives least‑privilege by default; easy per‑user data isolation.
-- **Migration path**: Postgres keeps portability if we later need a HIPAA‑oriented deployment (e.g., VPC or different cloud).
+- **Migration path**: Postgres keeps portability if we later need a HIPAA‑oriented deployment.
 
 **Alternatives considered**  
-- **Firebase**: excellent DX and offline support, but document modeling complicates complex nutrition aggregations.  
+- **Firebase**: excellent DX and client tooling, but document modeling complicates complex nutrition aggregations.  
 - **AWS Amplify**: great for long‑term compliance/enterprise, but heavier setup/slower to MVP.  
 
 ## Key Risks & Mitigations
-- **Nutrition/UPC data source** TBD → encapsulate behind an Edge Function so providers can be swapped.
+- **Nutrition/UPC data source** likely OFF + USDA → encapsulate behind a thin adapter; if a paid API is chosen, use a **single** Edge Function to keep API keys off device.  
 - **PHI/Compliance** not in MVP → do not store PHI; if future clinical use is planned, plan for a BAA‑eligible deployment.
-- **Offline conflict resolution** → last‑write‑wins with server timestamps; surface conflicts in the UI if needed.
 
 ## Data Privacy
 - Store **only** what we need (food logs, preferences, goals).  
-- Hash PII where possible; avoid storing sensitive medical diagnoses in MVP.  
-- Provide a user data export & delete pathway (GDPR/CCPA‑style controls in a later milestone).
+- Avoid storing sensitive medical diagnoses in MVP.  
+- Provide a user data export & delete pathway in a later milestone.
