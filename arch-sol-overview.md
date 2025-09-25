@@ -20,7 +20,7 @@ HealthBud is a **cross‑platform mobile application** built with **React Native
 - **React Native app (Expo)** → calls **Supabase** (JS SDK) over HTTPS.
 - **Auth**: Supabase Auth (email/password + email verification); tokens stored with `expo-secure-store`.
 - **API/Business logic**: Primarily SQL (tables/views) and optional lightweight **Postgres RPC** for derived results (e.g., daily totals).  
-  - **Edge Function (if needed for 3rd parties)**: UPC lookup proxy **only if** we adopt a third‑party API that requires a secret key.
+  - **Edge Function (if needed for 3rd parties)**: UPC lookup or AI prompting proxy **only if** we adopt a third‑party API that requires a secret key.
 - **Database**: Postgres schemas/tables for `users`, `profiles`, `foods`, `nutrient_facts`, `meals`, `meal_items`, `diary_entries`, `goals`, `daily_summaries`, `health_scores`.
 
 ## How this satisfies our requirements
