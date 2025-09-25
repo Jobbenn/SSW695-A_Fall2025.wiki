@@ -21,6 +21,7 @@ This page enumerates the tools, languages, frameworks, and cloud services we pla
   - Health Score compute job (cron scheduled)
   - Trend/insight aggregations
   - UPC lookup proxy
+  - AI prompting
 
 ## External & Integrations
 - **UPC/Nutrition Provider**: Open Food Facts + USDA FoodData Central, or Edamam if choosing paid API
@@ -46,7 +47,6 @@ This page enumerates the tools, languages, frameworks, and cloud services we pla
 - **Transport**: HTTPS everywhere
 - **Data at Rest**: Managed encryption (Postgres & Storage)
 - **Access**: JWT‑based access with short‑lived tokens; RLS policies
-- **Rate‑Limiting**: Implemented in Edge Functions for login‑adjacent routes
 - **Privacy**: Minimal PII
 
 ## Open Questions / To Pin at Project Init
