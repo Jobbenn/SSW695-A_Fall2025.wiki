@@ -35,7 +35,7 @@ C4Container
         Container(auth, "Supabase Auth & Email", "JWT, Email/Password", "Authentication; built-in email confirmation")
         ContainerDb(db, "Supabase Database", "Postgres", "Users, meals, meal_items, diary_entries, goals, daily_summaries, health_scores")
 
-        Container(functions, "Supabase Edge Function (optional)", "Node/Deno", "UPC proxy if API requires a secret key")
+        Container(functions, "Supabase Edge Function", "Node/Deno", "AI proxy if API requires a secret key")
     }
 
     System_Ext(upc, "Nutrition/UPC API (External)", "Open Food Facts / USDA FDC / Edamam (paid)")
@@ -43,7 +43,7 @@ C4Container
     Rel(user, mobile, "Uses via UI")
     Rel(mobile, auth, "Signup/Login, email confirmation")
     Rel(mobile, db, "CRUD via Supabase")
-    Rel(mobile, functions, "Invoke for UPC lookup")
+    Rel(mobile, functions, "Invoke for AI prompting")
     Rel(functions, upc, "Query by UPC")
 
 ```
