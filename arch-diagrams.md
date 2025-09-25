@@ -11,11 +11,9 @@ C4Context
         System(healthbud, "HealthBud Mobile App", "Cross‑platform iOS/Android app")
     }
     System_Ext(upc, "Nutrition/UPC API", "External food nutrient data")
-    System_Ext(email, "Email/SMTP Service", "Confirmation & reminders")
     
     Rel(user, healthbud, "Uses")
     Rel(healthbud, upc, "Fetches nutrition by UPC")
-    Rel(healthbud, email, "Receives confirmations & reminders")
 ```
 
 **Legend/Key**: Person = human actor; System = HealthBud (black box); System_Ext = external dependency; Rel = interaction label.
@@ -25,35 +23,30 @@ C4Context
 ## C4 Level 2 — Container
 ```mermaid
 C4Container
-    title Container Diagram for HealthBud
+    title Container Diagram for HealthBud (Updated)
     Person(user, "End User", "Logs meals, scans UPCs, views dashboard")
+
     System_Boundary(healthbud, "HealthBud System") {
-        Container(mobile, "Mobile App", "React Native + Expo", "UI, meal logging, dashboard, offline cache (SQLite), outbox sync")
-        Container(auth, "Supabase Auth", "JWT, Email/Password", "Authentication, email confirmation")
-        ContainerDb(db, "Supabase Database", "Postgres", "Users, meals, meal_items, daily_summaries, health_scores, goals")
-        Container(storage, "Supabase Storage", "Object Storage", "Meal photos/attachments (private, signed URLs)")
-        Container(functions, "Supabase Edge Functions", "Node/Deno", "Health score calc, UPC proxy, reminders, rate limiting & lockout")
-        Container(scheduler, "Supabase Scheduler", "Cron", "Nightly recompute of summaries/scores, reminder triggers")
-        Container(realtime, "Supabase Realtime", "Channels", "Sync diary/dashboard updates across devices")
+
+        Boundary(client, "Mobile Client (Expo / Device)") {
+            Container(mobile, "Mobile App", "React Native + Expo", "UI, meal logging, dashboard")
+        }
+
+        Container(auth, "Supabase Auth & Email", "JWT, Email/Password", "Authentication; built-in email confirmation")
+        ContainerDb(db, "Supabase Database", "Postgres", "Users, meals, meal_items, diary_entries, goals, daily_summaries, health_scores")
+
+        Container(functions, "Supabase Edge Function (optional)", "Node/Deno", "UPC proxy if API requires a secret key")
     }
-    System_Ext(upc, "Nutrition/UPC API", "Food nutrient data provider (TBD)")
-    System_Ext(email, "Email/SMTP Service", "Confirmation & reminders")
+
+    System_Ext(upc, "Nutrition/UPC API (External)", "Open Food Facts / USDA FDC / Edamam (paid)")
 
     Rel(user, mobile, "Uses via UI")
-    Rel(mobile, auth, "Signup/Login (email+password)")
-    Rel(mobile, functions, "UPC lookup, score fetch, mutations via RPC/HTTP")
-    Rel(functions, db, "Read/Write meals, items, summaries, scores")
-    Rel(mobile, db, "Realtime subscriptions (diary, goals)")
-    Rel(mobile, storage, "Upload/View meal photos (signed URLs)")
-    Rel(functions, upc, "Query by UPC → nutrients")
-    Rel(functions, email, "Send confirmation & reminder emails")
-    Rel(scheduler, functions, "Trigger nightly recompute jobs")
+    Rel(mobile, auth, "Signup/Login, email confirmation")
+    Rel(mobile, db, "CRUD via Supabase")
+    Rel(mobile, functions, "Invoke for UPC lookup")
+    Rel(functions, upc, "Query by UPC")
+
 ```
 
-**Legend/Key**: See annotations below.  
+**Legend/Key**: Person = human actor; System_Boundary = HealthBud scope; Boundary = client/device sub-scope; Container = app/service; ContainerDb = database; System_Ext = external dependency; Rel = interaction label.
 
-### Annotations
-- **Arrow semantics**: labels describe the interaction (API call, realtime stream, scheduled trigger).
-- **Security**: TLS everywhere; RLS; short‑lived JWTs; lockout after 10 failed attempts.
-- **Performance**: launch ≤3s; major screens ≤2s; local reads ≤500ms; UPC lookup ≤2s.
-- **Availability**: 99.5% backend; 99.99% durability; offline-first with resync.
