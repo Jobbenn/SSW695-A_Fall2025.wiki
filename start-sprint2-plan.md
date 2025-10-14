@@ -1,0 +1,1 @@
+Deliver the core food logging and nutrition-tracking functionality that allows users to record, edit, and review their daily food intake. The sprint will focus on building a reliable food log interface, enabling manual and UPC-based food entry, and providing an at-a-glance nutritional summary for each day.
