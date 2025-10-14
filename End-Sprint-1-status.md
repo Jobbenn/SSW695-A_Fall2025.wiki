@@ -1,6 +1,5 @@
 # Project Status Update
 
-_below specify which sprint, and whether it is the End of the sprint, or Mid of the sprint, and provide date._
 ### End of Sprint 1
 ### Date:  10/15/2025
 ## Major Project Feature Summary:
