@@ -1,10 +1,10 @@
 # Project Status Update
 
-### End of Sprint 1
-### Date:  10/15/2025
+### Mid point of Sprint 2
+### Date:  10/21/2025
 ## Major Project Feature Summary:
 
-**Major Project Feature 100% completed to date**
+**Major Project Feature 95% completed to date**
 
 | Feature | Status | Completion Percentage |
 | -- | -- | -- |
