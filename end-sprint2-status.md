@@ -46,7 +46,7 @@ _For each team member, describe what work was done in the past week, how it cont
 
 ## Team activities:
 
-* Weekly Working Session 10/21/2025 All
+* Team Status Session 10/22/2025 - All
 
 ## Team Project Decisions:
 
