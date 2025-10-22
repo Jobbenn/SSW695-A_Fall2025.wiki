@@ -8,13 +8,13 @@
 
 | Feature | Status | Completion Percentage |
 | -- | -- | -- |
-| User Authentication & Onboarding | :green_circle: | 99% |
-| Food Logging & Nutrition Entry | :green_circle: | 99% |
-| Health Dashboard & Progress | :green_circle: | 99% |
-| NFR: Security | :green_circle: | 99% |
-| NFR: Performance & Responsiveness| :green_circle: | 99% |
-| NFR: Availability & Reliability | :green_circle: | 99% |
-| NFR: Database | :green_circle: | 99% |
+| User Authentication & Onboarding | :green_circle: | 100% |
+| Food Logging & Nutrition Entry | :green_circle: | 80% |
+| Health Dashboard & Progress | :gray_circle: | 0% |
+| NFR: Security | :green_circle: | 50% |
+| NFR: Performance & Responsiveness| :green_circle: | 50% |
+| NFR: Availability & Reliability | :green_circle: | 50% |
+| NFR: Database | :green_circle: | 50% |
 | Testing & Automation | :red_circle: | 20% |
 
 ## Current Project Status: GREEN
