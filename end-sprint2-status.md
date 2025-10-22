@@ -9,11 +9,11 @@
 | Feature | Status | Completion Percentage |
 | -- | -- | -- |
 | User Authentication & Onboarding | :green_circle: | 100% |
-| Food Logging & Nutrition Entry | :green_circle: | 70% |
-| Health Dashboard & Progress | :yellow_circle: | 0% |
+| Food Logging & Nutrition Entry | :green_circle: | 75% |
+| Health Dashboard & Progress | - | 0% |
 | Sprint 1 Bugs | :yellow_circle: | 90% |
 | Sprint 2 Bugs | :yellow_circle: | 50% |
-| Sprint 3 Bugs |  | 0% |
+| Sprint 3 Bugs | - | 0% |
 | NFR: Security | :green_circle: | 50% |
 | NFR: Performance & Responsiveness| :green_circle: | 50% |
 | NFR: Availability & Reliability | :green_circle: | 50% |
