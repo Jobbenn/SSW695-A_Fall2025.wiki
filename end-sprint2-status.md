@@ -7,7 +7,7 @@
 **Major Project Feature 95% completed to date**
 
 | Feature | Status | Completion Percentage | Description |
-| -- | -- | -- |
+| -- | -- | -- | -- |
 | User Authentication & Onboarding | :green_circle: | 100% | Login Form, Registration Form, & Email Confirmation |
 | Food Logging & Nutrition Entry | :green_circle: | 75% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
 | Health Dashboard & Progress | - | 0% | Daily Calorie Tracking, Health Score, Goal Tracking |
