@@ -49,7 +49,7 @@ _For each team member, describe what work was done in the past week, how it cont
 
 ## Team activities:
 
-* Friday Weekly Checkin 10/24/2025
+* Friday Weekly Checkin 10/24/2025 - Joseph, Laura, Imran, James
 * Monday Team Status 10/27/2025
 
 ## Team Project Decisions:
