@@ -49,8 +49,9 @@ _For each team member, describe what work was done in the past week, how it cont
 
 ## Team activities:
 
-* Team Status Session 10/22/2025 - All
+* Friday Weekly Checkin 10/24/2025
+* Monday Team Status 10/27/2025
 
 ## Team Project Decisions:
 
-* Work on finding potential bugs and building out Sprint 2 features. 
+* 
