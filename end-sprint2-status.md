@@ -9,7 +9,7 @@
 | Feature | Status | Completion Percentage | Description |
 | -- | -- | -- | -- |
 | User Authentication & Onboarding | :green_circle: | 100% | Login Form, Registration Form, & Email Confirmation |
-| Food Logging & Nutrition Entry | :green_circle: | 75% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
+| Food Logging & Nutrition Entry | :green_circle: | 90% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
 | Health Dashboard & Progress | - | 0% | Daily Calorie Tracking, Health Score, Goal Tracking |
 | Sprint 1 Bugs | :yellow_circle: | 90% | Email Authentication Certificate Malfunctioning, Keyboard not dismissible, Keyboard covers input fields, Fix Login Page Font Style, Icons Pulled from Third Party Site Malfunctioning |
 | Sprint 2 Bugs | :yellow_circle: | 50% | Serving Size Adjustments Incorrect, User Editing Food Entry Items, Prototype Nutrient Database |
@@ -18,12 +18,14 @@
 | NFR: Performance & Responsiveness| :green_circle: | 50% | - |
 | NFR: Availability & Reliability | :green_circle: | 50% | - |
 | NFR: Database | :green_circle: | 50% | - |
-| Testing & Automation | :red_circle: | 20% | - |
+| Testing & Automation | :yellow_circle: | 50% | - |
 
 ## Current Project Status: GREEN
 
-Sprint 2 open in Green status.
-Sprint 1 ended in Amber status due to some features still being in the development stage. Currently however, in mid Sprint 2 all of Sprint 1 features have entered the review stage, along with 3 out of 5 Sprint 2 features so the project can be classified as Green. In terms of testing , it has been done for normal sign-in and sign-up scenarios and properly handles invalid inputs and prevents multiple rapid API calls. The team remains aligned on scope, has clear ownership of pending tasks.
+Sprint 2 close is in Green status.
+All user stories in the Sprint 1 are complete. The team is facing one bug in regards to email authentication certificate not working. This bug does not affect the functionality of the app so we can put in the backlog and look at it in another sprint towards the end of the project.
+
+In sprint 2 the team was able to complete all the user stories around food entry and nutrition entry. This includes food entry form, add/remove items, nutrient summary, and the UPC lookup.
 
 ## Team Goals for the upcoming week: 
 
@@ -50,7 +52,7 @@ _For each team member, describe what work was done in the past week, how it cont
 ## Team activities:
 
 * Friday Weekly Checkin 10/24/2025 - Joseph, Laura, Imran, James
-* Monday Team Status 10/27/2025
+* Monday Team Status 10/27/2025 - All
 
 ## Team Project Decisions:
 
