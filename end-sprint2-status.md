@@ -37,18 +37,18 @@ We had a successful Monday Team Status session (10/27/25). In the meeting we sta
 _For each team member, describe what work was done in the past week, how it contributed to which feature, and what is that team member's planned activities for the upcoming week_
 
 * **Joseph**: Worked on completing the UPC Scan as well as the prototype nutrient database.
-     **This coming week:** Start working on completing features in Sprint 2
+     **This coming week:** Start working on completing features in Sprint 3
 
-* **Laura**: Worked on Sprint 2 features including building out the daily log and adding/removing food feature.
-     **This coming week:** Start working on completing features in Sprint 2
+* **Laura**: Worked on Sprint 2 features including building out the daily log, adding/removing food feature, nutrient summary, and adding in fields for user personal information. Fixed bugs around incorrect serving size adjustments and allowing the user to edit food entry items. 
+     **This coming week:** Start working on completing features in Sprint 3
 
-* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for mid Sprint 2
+* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for end of Sprint 2
      **This coming week:** Assisting James with testing
 
 * **Eva**: Worked on solidifying requirements to make it easier for the development team to create features.
      **This coming week:** Researching how to test code.
 
-* **James**: Tested features from Sprint 1 and found test to pass. 
+* **James**: Tested features from Sprint 1 and created a test summary report. Worked on testing Sprint 2 items.  
      **This coming week:** Assist on finding potential errors in app development
 
 ## Team activities:
