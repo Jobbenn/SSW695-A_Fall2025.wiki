@@ -4,14 +4,14 @@
 ### Date:  10/29/2025
 ## Major Project Feature Summary:
 
-**Major Project Feature 95% completed to date**
+**Major Project Feature 60% completed to date**
 
 | Feature | Status | Completion Percentage | Description |
 | -- | -- | -- | -- |
 | User Authentication & Onboarding | :green_circle: | 100% | Login Form, Registration Form, & Email Confirmation |
 | Food Logging & Nutrition Entry | :green_circle: | 90% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
 | Health Dashboard & Progress | - | 0% | Daily Calorie Tracking, Health Score, Goal Tracking |
-| Sprint 1 Bugs | :yellow_circle: | 90% | Email Authentication Certificate Malfunctioning, Keyboard not dismissible, Keyboard covers input fields, Fix Login Page Font Style, Icons Pulled from Third Party Site Malfunctioning |
+| Sprint 1 Bugs | :green_circle: | 80% | Email Authentication Certificate Malfunctioning, Keyboard not dismissible, Keyboard covers input fields, Fix Login Page Font Style, Icons Pulled from Third Party Site Malfunctioning |
 | Sprint 2 Bugs | :yellow_circle: | 50% | Serving Size Adjustments Incorrect, User Editing Food Entry Items, Prototype Nutrient Database |
 | Sprint 3 Bugs | - | 0% | - |
 | NFR: Security | :green_circle: | 50% | - |
@@ -23,18 +23,18 @@
 ## Current Project Status: GREEN
 
 Sprint 2 close is in Green status.
-All user stories in the Sprint 1 are complete. The team is facing one bug in regards to email authentication certificate not working. This bug does not affect the functionality of the app so we can put in the backlog and look at it in another sprint towards the end of the project.
+All user stories in the Sprint 1 are complete. There is only one bug left to be fixes, it is in regards to the email authentication certificate not working. Since this bug does not affect the functionality of the app, we've decided to address it in later sprints towards the end of the project and put in the backlog.
 
-In sprint 2 the team was able to complete all the user stories around food entry and nutrition entry. This includes food entry form, add/remove items, nutrient summary, and the UPC lookup.
+In sprint 2 the team was able to complete all the user stories around food entry and nutrition entry. This includes the food entry form, adding and removing items, the nutrient summary page, and the UPC lookup.
 
 ## Team Goals for the upcoming week: 
 
-We want to address and resolve all the technical issues that the team is facing and finish with completing all Sprint 2 items at the end of Sprint 2.
+We had a successful Monday Team Status session (10/27/25). In the meeting we started planning for Sprint 3. In Sprint 3 the team plans on completing Epic 3, which consists of user stories around the health dashboard and progress portion of the app. This includes the adding in user health goals such as losing weight, maintaining weight, and gaining muscle, and adding in a daily health score so users can measure the quality of their eating. Alongside this a feature will be added to group food items into custom meals so that in the future if users want to log the same combinations of foods they can without re-entering items.
 
 ## Individual Team Member Status:
 _For each team member, describe what work was done in the past week, how it contributed to which feature, and what is that team member's planned activities for the upcoming week_
 
-* **Joseph**: Worked on completing features 1.1, 1.2, and 1.3. All of these features help the user get authenticated & onboarded (username, password, email verification).
+* **Joseph**: Worked on completing the UPC Scan as well as the prototype nutrient database.
      **This coming week:** Start working on completing features in Sprint 2
 
 * **Laura**: Worked on Sprint 2 features including building out the daily log and adding/removing food feature.
@@ -56,4 +56,5 @@ _For each team member, describe what work was done in the past week, how it cont
 
 ## Team Project Decisions:
 
-* 
+* The team decided for Sprint 3 user story for grouping food items into custom meals for future use, a separate database to hold all these items will be easier to implement rather than adding it into an existing database.
+* For testing, we will perform UAT testing by creating test scripts and seeing which functionalities pass or fail.
