@@ -27,6 +27,8 @@ All user stories in the Sprint 1 are complete. There is only one bug left to be 
 
 In sprint 2 the team was able to complete all the user stories around food entry and nutrition entry. This includes the food entry form, adding and removing items, the nutrient summary page, and the UPC lookup.
 
+Completed Sprint 1 testing with a report stating testing results.
+
 ## Team Goals for the upcoming week: 
 
 We had a successful Monday Team Status session (10/27/25). In the meeting we started planning for Sprint 3. In Sprint 3 the team plans on completing Epic 3, which consists of user stories around the health dashboard and progress portion of the app. This includes the adding in user health goals such as losing weight, maintaining weight, and gaining muscle, and adding in a daily health score so users can measure the quality of their eating. Alongside this a feature will be added to group food items into custom meals so that in the future if users want to log the same combinations of foods they can without re-entering items.
