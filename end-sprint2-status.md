@@ -9,7 +9,7 @@
 | Feature | Status | Completion Percentage | Description |
 | -- | -- | -- | -- |
 | User Authentication & Onboarding | :green_circle: | 100% | Login Form, Registration Form, & Email Confirmation |
-| Food Logging & Nutrition Entry | :green_circle: | 90% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
+| Food Logging & Nutrition Entry | :yellow_circle: | 80% | Food Entry Form, Add/Remove Items, Nutrient Summary, UPC Lookup |
 | Health Dashboard & Progress | - | 0% | Daily Calorie Tracking, Health Score, Goal Tracking |
 | Sprint 1 Bugs | :green_circle: | 80% | Email Authentication Certificate Malfunctioning, Keyboard not dismissible, Keyboard covers input fields, Fix Login Page Font Style, Icons Pulled from Third Party Site Malfunctioning |
 | Sprint 2 Bugs | :yellow_circle: | 65% | Serving Size Adjustments Incorrect, User Editing Food Entry Items, Prototype Nutrient Database |
