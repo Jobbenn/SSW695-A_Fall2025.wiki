@@ -43,13 +43,13 @@ _For each team member, describe what work was done in the past week, how it cont
      **This coming week:** Start working on adding in user weight goals and the users daily health score.
 
 * **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for end of Sprint 2
-     **This coming week:** Assisting James with testing
+     **This coming week:** Assisting James with system testing by creating test scripts
 
 * **Eva**: Worked on solidifying requirements to make it easier for the development team to create features.
-     **This coming week:** Researching how to test code.
+     **This coming week:** Automating testing with James
 
 * **James**: Tested features from Sprint 1 and created a test summary report. Worked on testing Sprint 2 items.  
-     **This coming week:** Assist on finding potential errors in app development
+     **This coming week:** Performing system testing and generating a report for Sprint 2 items.
 
 ## Team activities:
 
