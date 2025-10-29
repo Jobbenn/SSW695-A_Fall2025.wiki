@@ -17,7 +17,7 @@ We will deliver an MVP cross-platform mobile app that includes:
 ## Roles
 - Project Lead: Laura Obermaier
 - Project Manager: Imran Ali
-- Architect / Tech lead: Joseph Bender
+- Architect / Tech lead: Laura Obermeier
 - Developers: Laura Obermeier, Joseph Bender
 - DevOps / Automation: TBD
 - Test Engineer: Eva Kemp
