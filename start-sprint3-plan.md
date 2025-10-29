@@ -1,0 +1,1 @@
+Focus on developing the Health Dashboard to give users a clear, interactive view of their overall wellness. This sprint aims to integrate daily calorie tracking, health scoring, and personalized goal progress so users can monitor their nutrition habits and make informed improvements over time.
