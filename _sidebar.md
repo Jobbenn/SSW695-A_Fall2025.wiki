@@ -17,7 +17,7 @@
 
 ### Testing
 * [Testing Plans](../wiki/testing-plans)
-* [Sprint 2 Test Scripts](.../wiki/sprint2-testscripts)
+* [Sprint 2 Test Scripts](.../wiki/sprint-2-test-scripts)
 * [Testing Results](../wiki/testing-results)
 
 ### Status
