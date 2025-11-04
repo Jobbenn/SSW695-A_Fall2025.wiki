@@ -20,50 +20,39 @@
 | NFR: Database | :green_circle: | 65% | - |
 | Testing & Automation | :yellow_circle: | 50% | - |
 
-## Current Project Status: YELLOW
+## Current Project Status: GREEN
 
-For Mid Sprint 3 the project is in Yellow status.
+For Mid Sprint 3 the project is in Green status. The team has completed two main user stories (3.1 and 3.2) around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. Two items were moved from Sprint 2 over to Sprint, including creating a UPC lookup and having a prototype nutrient database. These two items are still in progress and will be completed before the start of Sprint 4. 
 
-
-All user stories in the Sprint 1 are complete. There is only one bug left to be fixes, it is in regards to the email authentication certificate not working. Since this bug does not affect the functionality of the app, we've decided to address it in later sprints towards the end of the project and put in the backlog.
-
-In sprint 2 the team was able to complete most of the user stories, which included the food entry form, adding and removing food items, and the nutrient summary page. However, the team is still working through completing the UPC lookup and having a prototype nutrient database. The goal is to complete this in parallel to the items in Sprint 3
-
-Testing for Sprint 1 has been completed with a summary report documenting all the testing results. Testing for Sprint 2 items is still in progress and on track to be completed in the first week of Sprint 3.
+Testing for Sprint 2 is on track with test scripts for all user stories in Sprint 2 created. The team will work on testing each script and generating a summary report. Development on test scripts for Sprint 3 items is in works and will be completed by the end of the week for the team to test. 
 
 ## Team Goals for the upcoming week: 
 
-We have two items in Sprint 2 that are still in progress, so the plan will be to work on these items first (UPC lookup and prototype nutrient database) or in parallel to Sprint 3 items. 
-
-We had a successful Monday Team Status session (10/27/25). In the meeting we started planning for Sprint 3. In Sprint 3 the team plans on completing Epic 3, which consists of user stories around the health dashboard and progress portion of the app. This includes the adding in user health goals such as losing weight, maintaining weight, and gaining muscle, and adding in a daily health score so users can measure the quality of their eating. Alongside this a feature will be added to group food items into custom meals so that in the future if users want to log the same combinations of foods they can without re-entering items.
-
-The goal for testing is to create test scripts and test the functionalities of the app through system testing moving forward. Once the test is completed a summary report documenting our results will be developed.
+We have two items left in Sprint 3 that need to be completed (prototype nutrient database and the UPC lookup). These two items are being worked on and will be completed before Sprint 4. The team aims to test all Sprint 2 user stories this week and create remaining test scripts for Sprint 3 user stories.
 
 ## Individual Team Member Status:
 _For each team member, describe what work was done in the past week, how it contributed to which feature, and what is that team member's planned activities for the upcoming week_
 
 * **Joseph**: Worked on completing the UPC Scan as well as the prototype nutrient database.
-     **This coming week:** Finish completing the UPC Scan and prototype nutrient database. After which start working on completing adding in meal entry and custom meal database.
+     **This coming week:** Finish completing the UPC Scan and prototype nutrient database.
 
-* **Laura**: Worked on Sprint 2 features including building out the daily log, adding/removing food feature, nutrient summary, and adding in fields for user personal information. Fixed bugs around incorrect serving size adjustments and allowing the user to edit food entry items. 
-     **This coming week:** Start working on adding in user weight goals and the users daily health score.
+* **Laura**: Worked on Sprint 3 features including 3.1 and 3.2 around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. 
+     **This coming week:** Start working on Sprint 4 items including showing the user their personal goals.
 
-* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for end of Sprint 2
-     **This coming week:** Assisting James with system testing by creating test scripts
+* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for mid 3 and creating test scripts for Sprint 2 user stories.
+     **This coming week:** Creating test scripts for Sprint 3 user stories.
 
-* **Eva**: Worked on solidifying requirements to make it easier for the development team to create features.
-     **This coming week:** Automating parts of the project (will discuss in meeting)
+* **Eva**: Worked on getting the simulator up and running.
+     **This coming week:** Perform system testing on Sprint 2 user stories using test scripts
 
 * **James**: Tested features from Sprint 1 and created a test summary report. Worked on testing Sprint 2 items.  
      **This coming week:** Performing system testing and generating a report for Sprint 2 items.
 
 ## Team activities:
 
-* Wednesday After Class Meeting 10/22/2025 - All
-* Friday Weekly Checkin 10/24/2025 - Joseph, Laura, Imran, James
-* Monday Team Status 10/27/2025 - All
+* Wednesday After Class Meeting 10/29/2025 - All
+* Monday Team Status 10/27/2025 - Imran, Eva, Laura 
 
 ## Team Project Decisions:
 
-* The team decided for Sprint 3 user story for grouping food items into custom meals for future use, a separate database to hold all these items will be easier to implement rather than adding it into an existing database.
-* For testing, we will perform UAT testing by creating test scripts and seeing which functionalities pass or fail.
+* Removed creating custom food entry database and adding in a meal entry - team decided these features were out of scope for this project.
