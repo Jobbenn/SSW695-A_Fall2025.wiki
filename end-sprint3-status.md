@@ -40,7 +40,7 @@ _For each team member, describe what work was done in the past week, how it cont
      **This coming week:** Start working on Sprint 4 items including showing the user their personal goals.
 
 * **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for mid 3 and creating test scripts for Sprint 3 user stories.
-     **This coming week:** Creating test scripts for Sprint 4 user stories.
+     **This coming week:** Creating test scripts for Sprint 4 user stories and divide up the final presentation.
 
 * **Eva**: Described and finalized Sprint 4 Requirements and cleaned and organized Sprint 3 Markdown documentation.
      **This coming week:** Begin app testing activities and document testing scripts and results in the GitHub Markdown.
@@ -55,4 +55,4 @@ _For each team member, describe what work was done in the past week, how it cont
 
 ## Team Project Decisions:
 
-* Removed creating custom food entry database and adding in a meal entry - team decided these features were out of scope for this project.
+* Team will divide up the final presentation and will start working on it.
