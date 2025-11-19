@@ -1,7 +1,7 @@
 # Project Status Update
 
-### Mid Sprint 3
-### Date:  11/12/2025
+### Mid Sprint 4
+### Date:  11/18/2025
 ## Major Project Feature Summary:
 
 **Major Project Feature 70% completed to date**
