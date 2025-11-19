@@ -11,18 +11,19 @@
 | User Authentication & Onboarding | :green_circle: | 100% | Login Form, Registration Form, & Email Confirmation |
 | Food Logging & Nutrition Entry | :green_circle: | 100% | Food Entry Form, Add/Remove Items, Nutrient Summary |
 | Health Dashboard & Progress | :green_circle: | 90% | Daily Calorie Tracking, Health Score, Goal Tracking, UPC Lookup |
+| Nutrition Trends and Goal Progress Enhancements | :green_circle: | 65% | Personal Nutritional Goals Current & Historical |
 | Sprint 1 Bugs | :green_circle: | 80% | Email Authentication Certificate Malfunctioning, Keyboard not dismissible, Keyboard covers input fields, Fix Login Page Font Style, Icons Pulled from Third Party Site Malfunctioning |
 | Sprint 2 Bugs | :green_circle: | 100% | Serving Size Adjustments Incorrect, User Editing Food Entry Items |
-| Sprint 3 Bugs | :yellow_circle: | 60% | Prototype Nutrient Database |
-| NFR: Security | :green_circle: | 65% | - |
-| NFR: Performance & Responsiveness| :green_circle: | 65% | - |
-| NFR: Availability & Reliability | :green_circle: | 65% | - |
-| NFR: Database | :green_circle: | 65% | - |
-| Testing & Automation | :yellow_circle: | 50% | - |
+| Sprint 3 Bugs | :green_circle: | 100% | Prototype Nutrient Database |
+| NFR: Security | :green_circle: | 100% | - |
+| NFR: Performance & Responsiveness| :green_circle: | 100% | - |
+| NFR: Availability & Reliability | :green_circle: | 100% | - |
+| NFR: Database | :green_circle: | 100% | - |
+| Testing & Automation | :yellow_circle: | 75% | - |
 
 ## Current Project Status: GREEN
 
-For End of Sprint 3 the project is in Green status. The team has completed two main user stories (3.1 and 3.2) around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. Two items were moved from Sprint 2 over to Sprint, including creating a UPC lookup and having a prototype nutrient database. Only of of these two items are still in progress (Prototype Nutrient Database) and will be completed end of this week. 
+For Mid Sprint 4 the project is in Green status. The team has completed two main user stories (3.1 and 3.2) around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. Two items were moved from Sprint 2 over to Sprint, including creating a UPC lookup and having a prototype nutrient database. Only of of these two items are still in progress (Prototype Nutrient Database) and will be completed end of this week. 
 
 Testing for Sprint 2 is on track with test scripts for all user stories in Sprint 2 created. The team will work on testing each script and generating a summary report. Development on test scripts for Sprint 3 items is in works and will be completed by the end of the week for the team to test. 
 
