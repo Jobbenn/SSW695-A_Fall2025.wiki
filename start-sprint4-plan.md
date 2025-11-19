@@ -1,0 +1,1 @@
+Sprint 4 will enhance the Health Dashboard by introducing historical nutrient analytics across daily, weekly, monthly, and yearly views, enabling users to clearly understand long-term eating patterns. The team will also implement personalized nutrition goal tracking, allowing users to compare actual intake versus targets to monitor ongoing progress.
