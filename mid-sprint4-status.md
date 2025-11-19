@@ -4,7 +4,7 @@
 ### Date:  11/18/2025
 ## Major Project Feature Summary:
 
-**Major Project Feature 70% completed to date**
+**Major Project Feature 90% completed to date**
 
 | Feature | Status | Completion Percentage | Description |
 | -- | -- | -- | -- |
@@ -23,36 +23,38 @@
 
 ## Current Project Status: GREEN
 
-For Mid Sprint 4 the project is in Green status. The team has completed two main user stories (3.1 and 3.2) around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. Two items were moved from Sprint 2 over to Sprint, including creating a UPC lookup and having a prototype nutrient database. Only of of these two items are still in progress (Prototype Nutrient Database) and will be completed end of this week. 
+For Mid Sprint 4 the project is in Green status. The team has completed all user stories for Sprint 3 including completing the Prototype Nutrient Database. The team started working on Sprint 4 items, including completing the dashboard of a user's nutrition goals. The only items left is to work on having a historical view of a user's nutritional summary.
 
-Testing for Sprint 2 is on track with test scripts for all user stories in Sprint 2 created. The team will work on testing each script and generating a summary report. Development on test scripts for Sprint 3 items is in works and will be completed by the end of the week for the team to test. 
+Testing for Sprint 2 is on track with testing complete for Sprint 2 items. Test Scripts are available for Sprint 3 items and will be tested this week. Development of Sprint 4 test scripts is being worked on right now.  
+
+Skeleton of the final presentation was created and will be distributed for everyone to work on. 
 
 ## Team Goals for the upcoming week: 
 
-We have 1 items left in Sprint 3 that need to be completed (prototype nutrient database). This item is being worked on and will be completed before Sprint 4. The team aims to test all Sprint 2 user stories this week and create remaining test scripts for Sprint 3 user stories.
+We have 1 items left for Sprint 4, which the team is working on. The team will also work on testing Sprint 3 items and working on the final presentation.
 
 ## Individual Team Member Status:
 _For each team member, describe what work was done in the past week, how it contributed to which feature, and what is that team member's planned activities for the upcoming week_
 
-* **Joseph**: Worked on completing the UPC Scan as well as the prototype nutrient database.
-     **This coming week:** Finish completing the prototype nutrient database.
+* **Joseph**: Worked on completing the prototype nutrient database.
+     **This coming week:** Finish completing the nutritional summary history.
 
-* **Laura**: Worked on Sprint 3 features including 3.1 and 3.2 around the user entering in their personal fitness goals (losing weight, gaining weight, and gaining muscle) and creating a health score. 
-     **This coming week:** Start working on Sprint 4 items including showing the user their personal goals.
+* **Laura**: Worked on completing the goals feature in Sprint 4. 
+     **This coming week:** Start working on the final presentation.
 
-* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for mid 3 and creating test scripts for Sprint 3 user stories.
+* **Imran**: Worked on creating project board show casing statuses of features and creating the project status report for mid 4 and creating test scripts for Sprint 3 user stories.
      **This coming week:** Creating test scripts for Sprint 4 user stories and divide up the final presentation.
 
-* **Eva**: Described and finalized Sprint 4 Requirements and cleaned and organized Sprint 3 Markdown documentation.
-     **This coming week:** Begin app testing activities and document testing scripts and results in the GitHub Markdown.
+* **Eva**: Worked on completing Sprint 2 test scripts.
+     **This coming week:** Begin working on testing Sprint 3 test scripts and the final presentation.
 
-* **James**: Finish basic Emulator testing of Sprint2  
-     **This coming week:** Will make them all into documents by Fri and prepare for sprint3 testing
+* **James**: Worked on completing Sprint 2 test scripts. 
+     **This coming week:** Completing testing for Sprint 3 test scripts and final presentation.
 
 ## Team activities:
 
 * Wednesday After Class Meeting 10/29/2025 - All
-* Monday Team Status 10/27/2025 - Imran, Eva, Laura 
+* Monday Team Status 10/27/2025 - Imran, Eva, James
 
 ## Team Project Decisions:
 
