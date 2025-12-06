@@ -1,171 +1,233 @@
-HealthBud Data Sources
+<html><body>
+<!--StartFragment--><h1 data-start="273" data-end="301"><strong data-start="275" data-end="301">HealthBud Data Sources</strong></h1>
+<p data-start="303" data-end="572">HealthBud relies on a combination of <strong data-start="340" data-end="378">public open-data nutrition sources</strong> and <strong data-start="383" data-end="429">custom application data stored in Supabase</strong>.<br data-start="430" data-end="433">
+This page documents each major data source, how it is consumed by the application, how it is processed, and the licenses governing its use.</p>
+<hr data-start="574" data-end="577">
+<h2 data-start="579" data-end="597"><strong data-start="582" data-end="597">1. Overview</strong></h2>
+<p data-start="599" data-end="667">HealthBud sources authoritative nutrition and product metadata from:</p>
+<ol data-start="669" data-end="1199">
+<li data-start="669" data-end="899">
+<p data-start="672" data-end="697"><strong data-start="672" data-end="695">OpenFoodFacts (OFF)</strong></p>
+<ul data-start="701" data-end="899">
+<li data-start="701" data-end="784">
+<p data-start="703" data-end="784">Used via the <strong data-start="716" data-end="738">RESTful Search API</strong> for real-time barcode and ingredient queries.</p>
+</li>
+<li data-start="788" data-end="899">
+<p data-start="790" data-end="899">Also used via the <strong data-start="808" data-end="824">bulk dataset</strong> for internal population of HealthBud’s normalized food tables in Supabase.</p>
+</li>
+</ul>
+</li>
+<li data-start="901" data-end="1199">
+<p data-start="904" data-end="931"><strong data-start="904" data-end="929">Supabase (PostgreSQL)</strong></p>
+<ul data-start="935" data-end="1199">
+<li data-start="935" data-end="995">
+<p data-start="937" data-end="995">Stores all normalized food item records imported from OFF.</p>
+</li>
+<li data-start="999" data-end="1106">
+<p data-start="1001" data-end="1106">Stores all user-created food entries, meal logs, serving sizes, preferences, and app-generated analytics.</p>
+</li>
+<li data-start="1110" data-end="1199">
+<p data-start="1112" data-end="1199">OFF data is transformed, cleaned, deduplicated, and ingested into custom schema tables.</p>
+</li>
+</ul>
+</li>
+</ol>
+<hr data-start="1201" data-end="1204">
+<h2 data-start="1206" data-end="1241"><strong data-start="1209" data-end="1241">2. OpenFoodFacts Data Source</strong></h2>
+<h3 data-start="1243" data-end="1284"><strong data-start="1247" data-end="1284">2.1 OFF Search + Product REST API</strong></h3>
+<p data-start="1286" data-end="1344">HealthBud integrates the OpenFoodFacts REST interface for:</p>
+<ul data-start="1346" data-end="1575">
+<li data-start="1346" data-end="1384">
+<p data-start="1348" data-end="1384"><strong data-start="1348" data-end="1368">Barcode scanning</strong> (via UPC/EAN)</p>
+</li>
+<li data-start="1385" data-end="1424">
+<p data-start="1387" data-end="1424"><strong data-start="1387" data-end="1405">Product search</strong> by name or brand</p>
+</li>
+<li data-start="1425" data-end="1496">
+<p data-start="1427" data-end="1496"><strong data-start="1427" data-end="1470">Incremental data enrichment and prefill</strong> in “Add Food” workflows</p>
+</li>
+<li data-start="1497" data-end="1575">
+<p data-start="1499" data-end="1575"><strong data-start="1499" data-end="1523">Real-time validation</strong> when user scans a food item not already in local DB</p>
+</li>
+</ul>
+<p data-start="1577" data-end="1634"><strong data-start="1577" data-end="1595">Documentation:</strong><br data-start="1595" data-end="1598">
+<a data-start="1598" data-end="1634" rel="noopener" target="_new" class="decorated-link" href="https://world.openfoodfacts.org/data">https://world.openfoodfacts.org/data<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"></svg></span></a></p><p data-start="1636" data-end="1659">Typical endpoints used:</p>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
+Purpose | Endpoint Example
+-- | --
+Product lookup by barcode | /api/v0/product/{barcode}.json
+Product search | /cgi/search.pl?...&json=1
 
-HealthBud uses a combination of public open nutrition data and custom Supabase tables.
-This page documents the origins of that data, how it is processed, and the licenses that apply.
+</div></div>HealthBud’s data model is built around blending <strong data-start="5963" data-end="5994">trusted open nutrition data</strong> with <strong data-start="6000" data-end="6031">custom, user-driven records</strong> in a consistent and scalable way.<!--EndFragment-->
+</body>
+</html>HealthBud Data Sources
+
+HealthBud relies on a combination of public open-data nutrition sources and custom application data stored in Supabase.
+This page documents each major data source, how it is consumed by the application, how it is processed, and the licenses governing its use.
 
 1. Overview
 
-HealthBud collects data from two primary sources:
+HealthBud sources authoritative nutrition and product metadata from:
 
 OpenFoodFacts (OFF)
 
-Accessed through the REST Search API.
+Used via the RESTful Search API for real-time barcode and ingredient queries.
 
-Also imported in bulk from their large dataset for offline processing.
+Also used via the bulk dataset for internal population of HealthBud’s normalized food tables in Supabase.
 
 Supabase (PostgreSQL)
 
-Stores the curated OpenFoodFacts dataset.
+Stores all normalized food item records imported from OFF.
 
-Stores all user-generated meal logs, custom foods, preferences, and analytics.
+Stores all user-created food entries, meal logs, serving sizes, preferences, and app-generated analytics.
 
-All data used by the mobile app ultimately lives inside Supabase.
+OFF data is transformed, cleaned, deduplicated, and ingested into custom schema tables.
 
-2. OpenFoodFacts Data
-2.1 REST Search API
+2. OpenFoodFacts Data Source
+2.1 OFF Search + Product REST API
 
-HealthBud calls the OpenFoodFacts REST API for:
+HealthBud integrates the OpenFoodFacts REST interface for:
 
-Real-time barcode scanning (UPC/EAN)
+Barcode scanning (via UPC/EAN)
 
-Product name/brand search
+Product search by name or brand
 
-Prefilling fields when creating a new food item
+Incremental data enrichment and prefill in “Add Food” workflows
 
-Getting nutrient data not yet stored locally
+Real-time validation when user scans a food item not already in local DB
 
 Documentation:
 https://world.openfoodfacts.org/data
 
-Common REST endpoints include:
+Typical endpoints used:
 
-https://world.openfoodfacts.org/api/v0/product/{barcode}.json
+Purpose	Endpoint Example
+Product lookup by barcode	/api/v0/product/{barcode}.json
+Product search	/cgi/search.pl?...&json=1
 
-https://world.openfoodfacts.org/cgi/search.pl?search_terms=...&json=1
+The REST API allows rapid prefill of product name, nutrient values, serving sizes, and other metadata before adding them to HealthBud.
 
-These API calls allow HealthBud to supplement its local dataset and enrich user entries.
+2.2 Bulk OFF Dataset Import
 
-2.2 Bulk Dataset Import
+HealthBud also imports the large, periodically updated dataset:
 
-HealthBud also uses the large OpenFoodFacts product archive:
-
-Dataset link:
+Dataset:
 https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
 
-This dataset is approximately 1.1 GB uncompressed. Because of its size, we process it offline using a custom Python pipeline. The goal is to create a reduced, normalized subset suitable for Supabase’s free-tier storage.
+Because the uncompressed dataset is ~1.1 GB, HealthBud uses a custom Python ingestion pipeline to extract relevant fields, apply validation and cleaning (e.g., numeric conversion, completeness filtering), deduplicate product entries, and reduce the dataset to a size compatible with the Supabase free tier.
 
-Processing steps include:
+Key processing steps include:
 
-Removing products with missing or empty names
+Filtering out invalid or incomplete records
 
-Deduplicating entries based on name + brand (case-insensitive)
+Dropping products missing names or with low completeness scores
 
-Applying a completeness filter to skip low-quality records
+Normalizing serving sizes (defaulting to 100g when absent)
 
-Defaulting missing serving sizes to "100g"
+Deduplication based on name + brand (case-insensitive)
 
-Converting nutrient fields to numeric form
+Converting all nutrient fields to numeric form
 
-Removing entries with all nutrients equal to zero
+Excluding products where all nutrient values are zero
 
-Cleaning quotes and malformed rows
+Removing quotes and formatting inconsistencies
 
-Reading the dataset in large CSV chunks for memory efficiency
+Chunked TSV/CSV parsing to efficiently handle large files
 
-After processing, the cleaned dataset is imported into HealthBud’s foods table in Supabase.
+The final curated dataset is then uploaded to HealthBud’s Supabase foods table.
 
-3. Supabase Storage
+3. Supabase Data Storage
 
-Supabase is the system-of-record for all HealthBud data.
+Supabase serves as the system-of-record for all data within HealthBud.
+This includes:
 
-3.1 Imported OFF Data (Curated)
+3.1 Imported OFF Data
 
-The processed subset of OpenFoodFacts is stored in custom schema tables such as:
+Stored in custom normalized tables such as:
 
-foods
+foods – Master nutrition/products table
 
-nutrient_values
+nutrient_values – Macronutrients and micronutrients
 
-brand_index
+brand_index – Optional brand lookups
 
-(Exact table names depend on your project schema.)
+Additional tables depending on your schema
 
-This allows:
+Once imported, OFF-derived records are treated as local curated data, enabling:
 
-Fast, indexed search
+Fast search across millions of items
 
-Consistent nutrient units and formats
+Stable subsets of OFF data
 
-Local lookup during barcode scanning
+Efficient lookup during UPC scanning
 
-Reliable calculations for servings and daily totals
+Predictable nutrient formats for client-side calculations
 
-Once imported, these records become part of HealthBud’s normalized local database.
+3.2 All User-Generated Data
 
-3.2 User-Generated HealthBud Data
+Supabase also stores:
 
-Stored exclusively in Supabase:
+User-created custom foods
 
-Custom foods created by users
+Meal logs (e.g., user_food_items)
 
-Meal logs (user_food_items)
+Daily summaries
 
-Day-by-day nutrient totals
+Analytics results
 
-User profile metadata
+User preferences, settings, profile data
 
-App configuration and preferences
+Any additional features implemented in SSW 695
 
-No user data is sent to OpenFoodFacts.
+No user data is stored at OpenFoodFacts or sent outside HealthBud’s controlled infrastructure.
 
 4. Licensing
 
-HealthBud uses OpenFoodFacts data under the terms of the following licenses:
+HealthBud’s use of OpenFoodFacts is governed by these open licenses:
 
 4.1 Open Database License (ODbL 1.0)
 
-License:
-https://opendatacommons.org/licenses/odbl/1.0/
+OFF content (product data) is released under the ODbL 1.0 license.
+License: https://opendatacommons.org/licenses/odbl/1.0/
 
-This license requires:
+This requires:
 
 Attribution to OpenFoodFacts
 
-Share-alike for derivative databases
+Keeping derivative databases open under similar terms
 
-Transparent indication of modifications
+Continuing to share improvements or corrections
 
-HealthBud complies with these terms by maintaining attribution and using the dataset for academic/noncommercial use.
+Non-restriction on downstream sharing of the improved database
+
+HealthBud complies by:
+
+Citing OFF as the original data source
+
+Maintaining a non-proprietary derived dataset for academic use
+
+Not restricting users from exporting their own aggregated results
+
+Clearly distinguishing OFF data from user-generated content
 
 4.2 Database Contents License (DbCL 1.0)
 
-License:
-https://opendatacommons.org/licenses/dbcl/1-0/
+Parts of the OFF database contents are also covered by the DbCL license.
+License: https://opendatacommons.org/licenses/dbcl/1-0/
 
-This clarifies rights over individual data records contained in the OFF dataset.
+This license further clarifies obligations regarding individual facts within the dataset.
 
 5. Attribution
 
-OpenFoodFacts contributors and the Open Food Facts project
-Data © OpenFoodFacts – used under the Open Database License (ODbL) 1.0
+OpenFoodFacts contributors and the Open Food Facts project:
+Data source © OpenFoodFacts, used under the Open Database License (ODbL) 1.0
 https://world.openfoodfacts.org/
 
-HealthBud uses a modified, curated subset of the OFF dataset according to ODbL share-alike requirements.
+HealthBud incorporates modified subsets of this dataset according to ODbL share-alike requirements.
 
 6. Summary
-
-Data Sources:
-
-OpenFoodFacts REST API (runtime lookups)
-
-OpenFoodFacts bulk CSV dataset (offline ingestion)
-
-All final data stored in Supabase
-
-Why this approach?
-
-OFF provides a large, high-quality, open dataset
-
-Supabase provides fast, reliable, structured storage
-
-Combining both creates an efficient, user-friendly nutrition tracking workflow
+Source	Purpose	Method	Stored In
+OpenFoodFacts REST API	Live barcode/product lookups	HTTPS GET	Used at runtime only
+OpenFoodFacts bulk dataset	Populate & refresh nutrition database	Offline CSV ingestion pipeline	Supabase foods + custom tables
+Supabase	All application and user data	Normalized relational schema	PostgreSQL in Supabase
+HealthBud’s data model is built around blending trusted open nutrition data with custom, user-driven records in a consistent and scalable way.
