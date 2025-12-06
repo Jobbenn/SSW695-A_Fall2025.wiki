@@ -51,12 +51,7 @@ This page documents each major data source, how it is consumed by the applicatio
 </li>
 </ul>
 <p data-start="1577" data-end="1634"><strong data-start="1577" data-end="1595">Documentation:</strong><br data-start="1595" data-end="1598">
-<a data-start="1598" data-end="1634" rel="noopener" target="_new" class="decorated-link" href="https://world.openfoodfacts.org/data">https://world.openfoodfacts.org/data<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"></svg></span></a></p><p data-start="1636" data-end="1659">Typical endpoints used:</p>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
-Purpose | Endpoint Example
--- | --
-Product lookup by barcode | /api/v0/product/{barcode}.json
-Product search | /cgi/search.pl?...&json=1
+<a data-start="1598" data-end="1634" rel="noopener" target="_new" class="decorated-link" href="https://world.openfoodfacts.org/data">https://world.openfoodfacts.org/data<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"></svg></span></a></p><p data-start="1636" data-end="1659">
 
 </div></div>HealthBud’s data model is built around blending <strong data-start="5963" data-end="5994">trusted open nutrition data</strong> with <strong data-start="6000" data-end="6031">custom, user-driven records</strong> in a consistent and scalable way.<!--EndFragment-->
 </body>
