@@ -195,4 +195,4 @@ License: <a data-start="5015" data-end="5061" rel="noopener" target="_new" class
 Data source © OpenFoodFacts, used under the Open Database License (ODbL) 1.0<br data-start="5324" data-end="5327">
 <a data-start="5327" data-end="5358" rel="noopener" target="_new" class="decorated-link" href="https://world.openfoodfacts.org">https://world.openfoodfacts.org<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"></svg></span></a></p>HealthBud incorporates modified subsets of this dataset according to ODbL share-alike requirements.<!--EndFragment-->
 </body>
-</html>HealthBud Data Sources
+</html>
