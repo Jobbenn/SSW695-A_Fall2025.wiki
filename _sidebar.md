@@ -26,16 +26,16 @@
 * [End Sprint 1 status](../wiki/end-sprint1-status)
 
 #### Sprint 2
-* [Sprint 2 Objectives](../wiki/start-sprint2-plan)
+* [Sprint 2 Plan](../wiki/start-sprint2-plan)
 * [Mid Sprint 2 status](../wiki/mid-sprint2-status)
 * [End Sprint 2 status](../wiki/end-sprint2-status)
 
 #### Sprint 3
-* [Sprint 3 Objectives](../wiki/start-sprint3-plan)
+* [Sprint 3 Plan](../wiki/start-sprint3-plan)
 * [Mid Sprint 3 status](../wiki/mid-sprint3-status)
 * [End Sprint 3 status](../wiki/end-sprint3-status)
 
 #### Sprint 4
-* [Sprint 4 Objectives](../wiki/start-sprint4-plan)
+* [Sprint 4 Plan](../wiki/start-sprint4-plan)
 * [Mid Sprint 4 status](../wiki/mid-sprint4-status)
 * [End Sprint 4 status](../wiki/end-sprint4-status)
