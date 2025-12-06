@@ -18,53 +18,46 @@ Offline ingestion pipeline (bulk OpenFoodFacts → Supabase)
 
 Runtime interaction (mobile app ↔ Supabase, with optional live OFF API calls)
 
-                          (Offline Ingestion)
-   ┌───────────────────────────────────────────┐
-   │           OpenFoodFacts Bulk CSV         │
-   │   en.openfoodfacts.org.products.csv.gz   │
-   └───────────────────────────────────────────┘
-                          │
-                          ▼
-   ┌───────────────────────────────────────────┐
-   │   Python Ingestion & Cleaning Scripts    │
-   │   - Filter invalid/incomplete rows       │
-   │   - Deduplicate by name + brand          │
-   │   - Normalize serving sizes (default 100g)│
-   │   - Convert nutrients to numeric         │
-   │   - Drop all-zero nutrient rows          │
-   └───────────────────────────────────────────┘
-                          │
-                          ▼
-   ┌───────────────────────────────────────────┐
-   │           Supabase (PostgreSQL)          │
-   │           foods (curated OFF data)       │
-   └───────────────────────────────────────────┘
+                                           DATA FLOW OVERVIEW
+
+               (Offline Bulk Import Path)
+----------------------------------------------------------------
+OpenFoodFacts Bulk CSV
+(en.openfoodfacts.org.products.csv.gz)
+        |
+        v
+Python Ingestion Scripts
+- filter invalid rows
+- dedupe by name+brand
+- fix serving size
+- convert nutrients to numeric
+- drop all-zero rows
+        |
+        v
+Supabase (PostgreSQL)
+foods table (curated OFF data)
+----------------------------------------------------------------
 
 
-                    (Runtime / Mobile App)
-   ┌───────────────────────────────────────────┐
-   │             OpenFoodFacts REST API       │
-   │   - /api/v0/product/{barcode}.json       │
-   │   - /cgi/search.pl?…&json=1              │
-   └───────────────────────────────────────────┘
-                          ▲
-                          │ (optional: when local data missing)
-                          │
-   ┌───────────────────────────────────────────┐
-   │          HealthBud Mobile App            │
-   │   - Barcode scanning (UPC/EAN)           │
-   │   - Food search & selection              │
-   │   - Meal logging                         │
-   │   - History & analytics                  │
-   └───────────────────────────────────────────┘
-                          │
-                          ▼
-   ┌───────────────────────────────────────────┐
-   │           Supabase (PostgreSQL)          │
-   │   - foods (normalized product data)      │
-   │   - user_food_items (meal logs)          │
-   │   - other app tables (goals, profiles)   │
-   └───────────────────────────────────────────┘
+                 (Runtime App Interaction)
+----------------------------------------------------------------
+HealthBud Mobile App
+- barcode scanning
+- food search
+- meal logging
+- history & analytics
+        |
+        v
+Supabase (PostgreSQL)
+foods, user_food_items, profiles, goals, etc.
+
+(Optional fallback when local data missing)
+        |
+        v
+OpenFoodFacts REST API
+/api/v0/product/{barcode}.json
+/cgi/search.pl?json=1
+----------------------------------------------------------------
 
 
 
