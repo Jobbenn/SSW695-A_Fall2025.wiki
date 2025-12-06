@@ -18,7 +18,7 @@ Offline ingestion pipeline (bulk OpenFoodFacts → Supabase)
 
 Runtime interaction (mobile app ↔ Supabase, with optional live OFF API calls)
 
-                 (Offline Ingestion)
+                          (Offline Ingestion)
    ┌───────────────────────────────────────────┐
    │           OpenFoodFacts Bulk CSV         │
    │   en.openfoodfacts.org.products.csv.gz   │
@@ -65,6 +65,7 @@ Runtime interaction (mobile app ↔ Supabase, with optional live OFF API calls)
    │   - user_food_items (meal logs)          │
    │   - other app tables (goals, profiles)   │
    └───────────────────────────────────────────┘
+
 
 
 Key ideas:
