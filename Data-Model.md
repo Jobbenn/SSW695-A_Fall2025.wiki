@@ -323,4 +323,116 @@ Groups user food entries by date and meal type (optional, depending on your fina
 - user_food_items.meal_id references this table.
 
 ---
+## 3.5 user_food_items
 
+Records each instance of a user logging a food item for a specific date (and optionally meal).
+
+### Key columns:
+
+- id (BIGINT, PK)
+
+- user_id (UUID, FK → auth.users.id)
+
+- food_id (BIGINT, FK → foods.id)
+
+- meal_id (BIGINT, FK → meals.id, nullable if not using meals)
+
+- date (DATE) – the date the food was consumed
+
+- servings (NUMERIC) – number of servings consumed
+
+- notes (TEXT, optional)
+
+- created_at (TIMESTAMPTZ DEFAULT now())
+
+- updated_at (TIMESTAMPTZ DEFAULT now())
+
+### Behavior:
+
+- When a user selects a food from OFF search or from local foods, a user_food_items row is created.
+
+- Nutrient totals for a given day are computed by:
+
+	- Joining user_food_items → foods
+
+	- Scaling each nutrient column by servings
+
+	- Aggregating per user + date
+	
+---
+
+## 3.6 goals (Targets / Daily Limits)
+
+Stores per-user nutrition targets and limits.
+
+### Example columns:
+
+- id (BIGINT, PK)
+
+- user_id (UUID, FK → auth.users.id)
+
+- target_calories (NUMERIC)
+
+- target_protein, target_carbs, target_fats (NUMERIC)
+
+- micronutrient_targets (JSONB) – structured info for specific micronutrients
+
+- effective_from (TIMESTAMPTZ)
+
+- effective_to (TIMESTAMPTZ, nullable for “current” goals)
+
+### Usage:
+
+- UI can fetch the current active goal based on effective_from / effective_to.
+
+- Aggregated daily nutrients (from user_food_items + foods) are compared with these targets.
+
+---
+
+# 4. Row-Level Security (RLS) and Policies
+
+Row-level security ensures that each authenticated user can only see and modify their own rows.
+
+## 4.1 Example RLS Policies for user_food_items
+
+### Policies (conceptual):
+
+- INSERT – user can insert rows where user_id = auth.uid()
+
+- UPDATE – user can update rows where user_id = auth.uid()
+
+- DELETE – user can delete rows where user_id = auth.uid()
+
+- SELECT – user can only select rows where user_id = auth.uid()
+
+
+This is enforced using Supabase’s policy expressions like:
+
+CREATE POLICY "Users can insert their own food items"
+ON public.user_food_items
+FOR INSERT
+TO authenticated
+WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can update their own food items"
+ON public.user_food_items
+FOR UPDATE
+TO authenticated
+USING (auth.uid() = user_id)
+WITH CHECK (auth.uid() = user_id);
+
+CREATE POLICY "Users can delete their own food items"
+ON public.user_food_items
+FOR DELETE
+TO authenticated
+USING (auth.uid() = user_id);
+
+CREATE POLICY "Users can view their own food items"
+ON public.user_food_items
+FOR SELECT
+TO authenticated
+USING (auth.uid() = user_id);
+
+
+
+Similar patterns apply to other user-owned tables, such as meals and goals.
