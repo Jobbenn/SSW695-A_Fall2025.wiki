@@ -21,28 +21,28 @@ HealthBud’s data model is built around three main components:
 ```mermaid
 flowchart LR
     subgraph External
-        OFF_API[OpenFoodFacts REST API\n(search & product lookup)]
-        OFF_BULK[OpenFoodFacts CSV Export\n(~1.1 GB archive)]
+        OFF_API["OpenFoodFacts REST API"]
+        OFF_BULK["OpenFoodFacts CSV Export (~1.1 GB archive)"]
     end
 
-    subgraph Backend[Supabase Backend]
-        SB_Auth[(Supabase Auth.users)]
-        SB_DB[(Supabase Postgres DB)]
-        SB_RLS[Row-Level\nSecurity Policies]
+    subgraph Backend["Supabase Backend"]
+        SB_Auth["Supabase Auth.users"]
+        SB_DB["Supabase Postgres DB"]
+        SB_RLS["Row-Level Security Policies"]
     end
 
-    subgraph Client[HealthBud Mobile App]
-        HB_UI[HealthBud UI\n(Expo / React Native)]
-        HB_API[Supabase JS Client\n+ HTTP Calls]
+    subgraph Client["HealthBud Mobile App"]
+        HB_UI["HealthBud UI (Expo / React Native)"]
+        HB_API["Supabase JS Client / HTTP Calls"]
     end
 
-    OFF_API -->|On-demand search\nby barcode/text| HB_UI
-    HB_UI -->|Product selection / prefill| HB_API
-    HB_API -->|CRUD operations\n(JSON over HTTP)| SB_DB
+    OFF_API -->|"On-demand search by barcode or text"| HB_UI
+    HB_UI -->|"Product selection / prefill"| HB_API
+    HB_API -->|"CRUD operations (JSON over HTTP)"| SB_DB
 
-    OFF_BULK -->|Offline ingestion\nvia Python scripts| SB_DB
+    OFF_BULK -->|"Offline ingestion via Python scripts"| SB_DB
 
-    HB_UI -->|Login / signup| SB_Auth
-    SB_Auth -->|JWT / session| HB_API
+    HB_UI -->|"Login / signup"| SB_Auth
+    SB_Auth -->|"JWT / session"| HB_API
     SB_Auth --> SB_RLS
     SB_RLS --> SB_DB
