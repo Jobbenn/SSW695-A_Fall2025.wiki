@@ -407,7 +407,7 @@ Row-level security ensures that each authenticated user can only see and modify 
 
 
 This is enforced using Supabase’s policy expressions like:
-
+```SQL
 CREATE POLICY "Users can insert their own food items"
 ON public.user_food_items
 FOR INSERT
@@ -432,7 +432,7 @@ ON public.user_food_items
 FOR SELECT
 TO authenticated
 USING (auth.uid() = user_id);
-
+```
 
 
 Similar patterns apply to other user-owned tables, such as meals and goals.
