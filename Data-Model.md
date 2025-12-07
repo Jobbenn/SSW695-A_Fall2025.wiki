@@ -436,3 +436,53 @@ USING (auth.uid() = user_id);
 
 
 Similar patterns apply to other user-owned tables, such as meals and goals.
+
+---
+
+# 5. Aggregated Daily Nutrients
+
+To support history charts and progress views, HealthBud uses database-side aggregation (e.g., views or RPC functions) to compute per-day totals.
+
+### Typical logic:
+
+1. Join user_food_items with foods on food_id.
+
+2. Multiply each nutrient column by user_food_items.servings.
+
+3. Group by user_id and date.
+
+4. Return summarized macros and micros for each day.
+
+This offloads heavy calculations from the client and ensures consistent results for all devices.
+
+---
+
+# 6. Summary
+
+- OpenFoodFacts provides raw nutrition data via:
+
+	- REST API (on-demand searches)
+
+	- Bulk CSV export (offline ingestion into foods)
+
+- Supabase is the main backend, handling:
+
+	- Authentication (auth.users)
+
+	- Structured nutrition data (foods)
+
+	- Logged entries (user_food_items, meals)
+
+	- Targets (goals)
+
+	- Row-level security (RLS)
+
+- HealthBud Mobile App talks to Supabase to:
+
+	- Authenticate users
+
+	- Search and log foods
+
+	- Display aggregated daily nutrients vs. goals
+
+#### This architecture keeps external data ingestion separate from runtime user operations, while ensuring a clean, secure relational model centered on Supabase.
