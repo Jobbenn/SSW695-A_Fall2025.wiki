@@ -203,3 +203,123 @@ erDiagram
     FOODS ||--o{ USER_FOOD_ITEMS : "referenced by"
     MEALS ||--o{ USER_FOOD_ITEMS : "contains"
 ```
+---
+# 3. Table Details
+## 3.1 auth.users (Supabase Auth)
+
+- Managed by Supabase, not directly modified by the app.
+
+- Contains:
+
+	- id (UUID) – primary key used across the schema
+
+	- email, created_at, and other auth metadata
+
+- Linked to our profiles.user_id.
+
+## 3.2 profiles
+
+Stores app-specific user info that extends auth.users.
+
+### Example columns:
+
+- user_id (UUID, PK, FK → auth.users.id)
+
+- display_name (TEXT)
+
+- avatar_url (TEXT)
+
+- created_at (TIMESTAMPTZ DEFAULT now())
+
+### Usage:
+
+- Populated when a user signs up / first logs in.
+
+- Referenced when displaying user avatars and names inside the app.
+
+## 3.3 foods
+
+Central reference table for food items and nutrients. Contains both:
+
+- Imported OFF items (via CSV processing)
+
+- Custom user-created foods (if you support that path)
+
+### Key columns (example):
+
+- Identity & metadata:
+
+	- id (BIGINT, PK)
+
+	- name (TEXT, NOT NULL)
+
+	- brand (TEXT)
+
+	- serving_size (TEXT, normalized; defaults to "100g" when missing during import)
+
+	- is_off_import (BOOLEAN; TRUE for OFF-derived)
+
+	- off_barcode (TEXT; nullable)
+
+	- completeness_score (NUMERIC; used to filter low-quality OFF entries)
+
+	- created_at (TIMESTAMPTZ DEFAULT now())
+
+- Macronutrients (NUMERIC):
+
+	- calories, total_carbs, fiber, sugar, added_sugar
+
+	- total_fats, omega_3, omega_6, saturated_fats, trans_fats
+
+	protein
+
+- Micronutrients (NUMERIC):
+
+	- vitamin_a, vitamin_b6, vitamin_b12, vitamin_c, vitamin_d, vitamin_e, vitamin_k
+
+	- thiamin, riboflavin, niacin, folate, pantothenic_acid, biotin, choline
+
+	- calcium, chromium, copper, fluoride, iodine, iron
+
+	- magnesium, manganese, molybdenum, phosphorus, selenium, zinc
+
+	- potassium, sodium, chloride
+
+### Import pipeline notes:
+
+- Rows with:
+
+	- Empty or null name
+
+	- Duplicate (name, brand) pairs
+
+	- All-zero nutrients
+
+	- Low completeness_score
+	  are filtered out before import.
+
+- Missing serving size is standardized as "100g".
+
+## 3.4 meals (Logical Grouping)
+
+Groups user food entries by date and meal type (optional, depending on your final schema).
+
+### Example columns:
+
+- id (BIGINT, PK)
+
+- user_id (UUID, FK → auth.users.id)
+
+- date (DATE)
+
+- meal_type (TEXT, e.g., "breakfast", "lunch", "dinner", "snack")
+
+- created_at (TIMESTAMPTZ DEFAULT now())
+
+### Usage:
+
+- Allows the UI to easily query “all items for this meal on this date”.
+
+- user_food_items.meal_id references this table.
+
+---
