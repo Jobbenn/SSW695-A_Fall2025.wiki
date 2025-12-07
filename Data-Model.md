@@ -91,7 +91,7 @@ HealthBud uses Supabase Postgres with row-level security (RLS) to enforce per-us
 
 - user_food_items – individual food entries logged by users
 
-- meals (optional / logical grouping) – grouping of items into meals (e.g., breakfast, lunch)
+- meals (optional / logical grouping) – grouping of items into meals (e.g., breakfast, lunch) (Not yet implemented!)
 
 - goals (or similar) – per-user nutrition/target goals
 
@@ -300,7 +300,7 @@ Central reference table for food items and nutrients. Contains both:
 
 - Missing serving size is standardized as "100g".
 
-## 3.4 meals (Logical Grouping)
+## 3.4 meals (Logical Grouping) (NOT YET IMPLEMENTED)
 
 Groups user food entries by date and meal type (optional, depending on your final schema).
 
