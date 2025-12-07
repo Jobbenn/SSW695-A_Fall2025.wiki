@@ -323,3 +323,4 @@ Groups user food entries by date and meal type (optional, depending on your fina
 - user_food_items.meal_id references this table.
 
 ---
+
