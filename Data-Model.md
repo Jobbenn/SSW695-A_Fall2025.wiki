@@ -46,3 +46,50 @@ flowchart LR
     SB_Auth -->|"JWT / session"| HB_API
     SB_Auth --> SB_RLS
     SB_RLS --> SB_DB
+
+Key points:
+
+On-demand lookups:
+The app calls the OpenFoodFacts REST API (through helper functions) to search for products by:
+
+Barcode / UPC
+
+Text search (name / brand)
+
+Bulk import:
+A curated subset of the OpenFoodFacts CSV export is processed offline with Python/pandas scripts and imported into a foods table in Supabase.
+
+Invalid or incomplete products are filtered out.
+
+Serving sizes and numeric nutrient fields are normalized.
+
+Duplicates are de-duplicated by product name + brand.
+
+Primary source of truth:
+Once imported, Supabase is the main source of truth for:
+
+Foods and their nutrients
+
+User-created foods
+
+Logged food items (meals)
+
+Goals and aggregated statistics
+
+2. Supabase Schema Overview
+
+HealthBud uses Supabase Postgres with row-level security (RLS) to enforce per-user data isolation. The major tables are:
+
+auth.users (managed by Supabase)
+
+profiles – application-specific user profile data
+
+foods – master table of food items and nutrition facts
+
+user_food_items – individual food entries logged by users
+
+meals (optional / logical grouping) – grouping of items into meals (e.g., breakfast, lunch)
+
+goals (or similar) – per-user nutrition/target goals
+
+2.1 Entity–Relationship Diagram (Logical)
