@@ -53,9 +53,9 @@ Key points:
 On-demand lookups:
 The app calls the OpenFoodFacts REST API (through helper functions) to search for products by:
 
-Barcode / UPC
+- Barcode / UPC
 
-Text search (name / brand)
+- Text search (name / brand)
 
 Bulk import:
 A curated subset of the OpenFoodFacts CSV export is processed offline with Python/pandas scripts and imported into a foods table in Supabase.
