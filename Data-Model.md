@@ -46,6 +46,7 @@ flowchart LR
     SB_Auth -->|"JWT / session"| HB_API
     SB_Auth --> SB_RLS
     SB_RLS --> SB_DB
+```
 
 Key points:
 
