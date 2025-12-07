@@ -83,16 +83,123 @@ Once imported, Supabase is the main source of truth for:
 
 HealthBud uses Supabase Postgres with row-level security (RLS) to enforce per-user data isolation. The major tables are:
 
-auth.users (managed by Supabase)
+- auth.users (managed by Supabase)
 
-profiles – application-specific user profile data
+- profiles – application-specific user profile data
 
-foods – master table of food items and nutrition facts
+- foods – master table of food items and nutrition facts
 
-user_food_items – individual food entries logged by users
+- user_food_items – individual food entries logged by users
 
-meals (optional / logical grouping) – grouping of items into meals (e.g., breakfast, lunch)
+- meals (optional / logical grouping) – grouping of items into meals (e.g., breakfast, lunch)
 
-goals (or similar) – per-user nutrition/target goals
+- goals (or similar) – per-user nutrition/target goals
 
 2.1 Entity–Relationship Diagram (Logical)
+
+```mermaid
+erDiagram
+    AUTH_USERS {
+        uuid id
+        text email
+        timestamptz created_at
+    }
+
+    PROFILES {
+        uuid user_id
+        text display_name
+        text avatar_url
+        timestamptz created_at
+    }
+
+    FOODS {
+        bigint id
+        text name
+        text brand
+        text serving_size
+        numeric calories
+        numeric total_carbs
+        numeric fiber
+        numeric sugar
+        numeric added_sugar
+        numeric total_fats
+        numeric omega_3
+        numeric omega_6
+        numeric saturated_fats
+        numeric trans_fats
+        numeric protein
+        numeric vitamin_a
+        numeric vitamin_b6
+        numeric vitamin_b12
+        numeric vitamin_c
+        numeric vitamin_d
+        numeric vitamin_e
+        numeric vitamin_k
+        numeric thiamin
+        numeric riboflavin
+        numeric niacin
+        numeric folate
+        numeric pantothenic_acid
+        numeric biotin
+        numeric choline
+        numeric calcium
+        numeric chromium
+        numeric copper
+        numeric fluoride
+        numeric iodine
+        numeric iron
+        numeric magnesium
+        numeric manganese
+        numeric molybdenum
+        numeric phosphorus
+        numeric selenium
+        numeric zinc
+        numeric potassium
+        numeric sodium
+        numeric chloride
+        boolean is_off_import
+        text off_barcode
+        numeric completeness_score
+        timestamptz created_at
+    }
+
+    MEALS {
+        bigint id
+        uuid user_id
+        date date
+        text meal_type
+        timestamptz created_at
+    }
+
+    USER_FOOD_ITEMS {
+        bigint id
+        uuid user_id
+        bigint food_id
+        bigint meal_id
+        date date
+        numeric servings
+        text notes
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    GOALS {
+        bigint id
+        uuid user_id
+        numeric target_calories
+        numeric target_protein
+        numeric target_carbs
+        numeric target_fats
+        jsonb micronutrient_targets
+        timestamptz effective_from
+        timestamptz effective_to
+    }
+
+    AUTH_USERS ||--|| PROFILES : "has one"
+    AUTH_USERS ||--o{ MEALS : "owns"
+    AUTH_USERS ||--o{ USER_FOOD_ITEMS : "owns"
+    AUTH_USERS ||--o{ GOALS : "owns"
+
+    FOODS ||--o{ USER_FOOD_ITEMS : "referenced by"
+    MEALS ||--o{ USER_FOOD_ITEMS : "contains"
+```
