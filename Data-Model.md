@@ -48,7 +48,7 @@ flowchart LR
     SB_RLS --> SB_DB
 ```
 
-###Key points:
+### Key points:
 
 On-demand lookups:
 The app calls the OpenFoodFacts REST API (through helper functions) to search for products by:
